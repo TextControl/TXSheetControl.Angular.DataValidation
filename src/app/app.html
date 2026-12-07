@@ -1,0 +1,24 @@
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">ANGULAR · TX SHEET CONTROL</p>
+      <h1>Purchase orders with validated inputs</h1>
+      <p class="intro">
+        Department choices, quantity limits and December delivery dates.
+      </p>
+    </div>
+    <span class="badge">Angular 22</span>
+  </header>
+  <section class="actions">
+    <button (click)="selectInput()" [disabled]="!ready()">
+      Select editable input</button
+    ><button (click)="check()" [disabled]="!ready()">Check inputs</button
+    ><button (click)="exportXlsx()" [disabled]="!ready()">Download XLSX</button>
+  </section>
+  <p class="status" role="status">{{status()}}</p>
+  @if(options();as settings){<tx-sheet-control
+    [options]="settings"
+    (ready)="onReady($event)"
+    (initializationError)="onError($event)"
+  />}
+</main>
